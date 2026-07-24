@@ -1,0 +1,8 @@
+add_executable(optimize_well_placement optimize_well_placement.cpp)
+target_link_libraries(optimize_well_placement PRIVATE resopt_core)
+
+add_executable(optimize_rate_allocation optimize_rate_allocation.cpp)
+target_link_libraries(optimize_rate_allocation PRIVATE resopt_core)
+
+add_executable(minimal_example minimal_example.cpp)
+target_link_libraries(minimal_example PRIVATE resopt_core)
