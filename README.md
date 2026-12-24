@@ -17,6 +17,9 @@
 
 ## Build
 
+Packaged on PyPI as **haql-resopt** (`pip install haql-resopt`, builds from source with CMake and a C++20 compiler).
+
+
 ```bash
 mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
@@ -25,10 +28,10 @@ cmake --build . -j$(nproc)
 
 ### Integration with haql
 
-resopt optionally links against `libhaql_core.a` for physics-based forward modeling. Set `haql_DIR` in CMake or place the haql build directory adjacent to resopt.
+resopt optionally links against `libhaql_core.a` for physics-based forward modeling. Set `HAQL_DIR` in CMake or place the haql source/build tree adjacent to resopt (expects `${HAQL_DIR}/build/src/libhaql_core.a` and `${HAQL_DIR}/include`).
 
 ```bash
-cmake .. -DCMAKE_BUILD_TYPE=Release -Dhaql_DIR=../haql/build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DHAQL_DIR=../haql
 ```
 
 ---
@@ -115,4 +118,4 @@ include/resopt/
 
 ## License
 
-Proprietary. All rights reserved.
+MIT. See [LICENSE](LICENSE).

@@ -8,7 +8,7 @@ namespace resopt {
 
 PSOOptimizer::PSOOptimizer(PSOParams params) : params_(params) {}
 
-OptimizationResult PSOOptimizer::optimize(const OptimizationProblem& problem,
+OptimizationResult PSOOptimizer::optimize(OptimizationProblem& problem,
                                            std::mt19937& rng) const {
   Index dim = problem.dim();
   const auto& bounds = problem.bounds();
@@ -83,7 +83,7 @@ OptimizationResult PSOOptimizer::optimize(const OptimizationProblem& problem,
       break;
     }
 
-    Real w = params_.inertia - iter * (params_.inertia - 0.2) / static_cast<Real>(params_.max_iterations);
+    Real w = params_.inertia - static_cast<Real>(iter) * (params_.inertia - 0.2) / static_cast<Real>(params_.max_iterations);
 
     for (Index i = 0; i < swarm_size; ++i) {
       for (Index j = 0; j < dim; ++j) {

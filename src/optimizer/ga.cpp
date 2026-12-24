@@ -10,12 +10,12 @@ namespace resopt {
 
 GAOptimizer::GAOptimizer(GAParams params) : params_(params) {}
 
-OptimizationResult GAOptimizer::optimize(const OptimizationProblem& problem,
+OptimizationResult GAOptimizer::optimize(OptimizationProblem& problem,
                                           std::mt19937& rng) const {
   Index dim = problem.dim();
   const auto& bounds = problem.bounds();
   Index pop = params_.population_size;
-  Index elite_count = static_cast<Index>(pop * params_.elite_ratio);
+  Index elite_count = static_cast<Index>(static_cast<Real>(pop) * params_.elite_ratio);
   if (elite_count < 1) elite_count = 1;
 
   auto start_time = std::chrono::steady_clock::now();
@@ -80,8 +80,8 @@ OptimizationResult GAOptimizer::optimize(const OptimizationProblem& problem,
     }
 
     while (next_pop.size() < static_cast<std::size_t>(pop)) {
-      Index p1_idx = idx[static_cast<Index>(dist(rng) * pop * 0.3)];
-      Index p2_idx = idx[static_cast<Index>(dist(rng) * pop * 0.3)];
+      Index p1_idx = idx[static_cast<Index>(dist(rng) * static_cast<Real>(pop) * 0.3)];
+      Index p2_idx = idx[static_cast<Index>(dist(rng) * static_cast<Real>(pop) * 0.3)];
       if (p2_idx == p1_idx) p2_idx = (p2_idx + 1) % pop;
 
       if (dist(rng) < params_.crossover_rate) {

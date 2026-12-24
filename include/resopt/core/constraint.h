@@ -34,14 +34,13 @@ public:
   Real violation() const noexcept { return last_violation_; }
 
 private:
-  mutable Real last_violation_;
+  mutable Real last_violation_{0.0};
   ConstraintType type_;
   std::string desc_;
   Real min_spacing_{0.1};
   Real xmin_{0.0}, xmax_{1.0}, ymin_{0.0}, ymax_{1.0};
   Real min_rate_{-1e10}, max_rate_{1e10};
   Real max_total_{1e10};
-  Real last_violation_{0.0};
   std::function<Real(const std::vector<Real>&)> custom_fn_;
 };
 

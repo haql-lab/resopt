@@ -22,7 +22,7 @@ class GAOptimizer {
 public:
   explicit GAOptimizer(GAParams params = GAParams{});
 
-  OptimizationResult optimize(const OptimizationProblem& problem,
+  OptimizationResult optimize(OptimizationProblem& problem,
                               std::mt19937& rng) const;
 
 private:

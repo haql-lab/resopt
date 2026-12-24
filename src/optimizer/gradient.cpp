@@ -9,7 +9,7 @@ namespace resopt {
 
 GradientOptimizer::GradientOptimizer(GradientParams params) : params_(params) {}
 
-OptimizationResult GradientOptimizer::optimize(const OptimizationProblem& problem,
+OptimizationResult GradientOptimizer::optimize(OptimizationProblem& problem,
                                                 std::mt19937& rng) const {
   Index dim = problem.dim();
   const auto& bounds = problem.bounds();

@@ -22,7 +22,7 @@ class GradientOptimizer {
 public:
   explicit GradientOptimizer(GradientParams params = GradientParams{});
 
-  OptimizationResult optimize(const OptimizationProblem& problem,
+  OptimizationResult optimize(OptimizationProblem& problem,
                               std::mt19937& rng) const;
 
 private:

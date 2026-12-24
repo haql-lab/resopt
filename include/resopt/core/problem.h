@@ -33,8 +33,6 @@ public:
   Index dim() const noexcept { return dim_; }
   ProblemType type() const noexcept { return type_; }
   const std::vector<Bounds>& bounds() const noexcept { return bounds_; }
-  const std::vector<Constraint>& constraints() const noexcept { return constraints_; }
-
   void set_bounds(const std::vector<Bounds>& b) { bounds_ = b; }
   void set_verbose(bool v) noexcept { verbose_ = v; }
   bool verbose() const noexcept { return verbose_; }

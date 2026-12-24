@@ -23,7 +23,7 @@ class PSOOptimizer {
 public:
   explicit PSOOptimizer(PSOParams params = PSOParams{});
 
-  OptimizationResult optimize(const OptimizationProblem& problem,
+  OptimizationResult optimize(OptimizationProblem& problem,
                               std::mt19937& rng) const;
 
 private:
